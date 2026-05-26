@@ -1,13 +1,21 @@
 local anim = Instance.new("Animation")
 anim.AnimationId = "rbxassetid://252557606"
 local player = game.Players.LocalPlayer
-local hum = player.Character:FindFirstChildOfClass("Humanoid")
-local animtrack = hum:LoadAnimation(anim)
-animtrack.Priority = Enum.AnimationPriority.Action4
+local hum
+local animtrack
+local function loadCharacter(character)
+	hum = character:WaitForChild("Humanoid")
+	animtrack = hum:LoadAnimation(anim)
+	animtrack.Priority = Enum.AnimationPriority.Action4
+end
+if player.Character then
+	loadCharacter(player.Character)
+end
+player.CharacterAdded:Connect(loadCharacter)
 local animrun = false
-local ContextActionService = game:GetService("ContextActionService")
+local ContextActionService=game:GetService("ContextActionService")
 local ACTION_INTERACT = "Jeff"
-local function onAction(actionName, inputState, inputObject)
+local function onAction(actionName,inputState,inputObject)
 	if actionName == ACTION_INTERACT and inputState == Enum.UserInputState.Begin then
 		if not animrun then
 			animrun = true
